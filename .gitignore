@@ -1,0 +1,6 @@
+.env
+data/
+__pycache__/
+.vscode
+test_gemini.py
+notes.txt
