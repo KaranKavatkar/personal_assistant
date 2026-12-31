@@ -98,4 +98,12 @@ TOOLS = [
     tool("get_weather", "Get current temperature and wind for a city.", {"city": "string"}),
     tool("add_note", "Save a note.", {"text": "string"}),
     tool("show_notes", "Read saved notes."),
+    tool("open_app", "Open a Windows app: notepad, calculator, paint, spotify, chrome, vscode.", {"name": "string"}),
+    tool("close_app", "Close one of those Windows apps.", {"name": "string"}),
+    tool("write_in_notepad", "Write text in a new Notepad file.", {"text": "string"}),
+    tool("spotify_search", "Search for a song or artist in the Spotify app.", {"query": "string"}),
+    tool("youtube_search", "Search YouTube.", {"query": "string"}),
+    tool("media_control", "Control media. action: play_pause, next, previous, volume_up, volume_down, mute.", {"action": "string"}),
+    tool("set_reminder", "Remind the user after some minutes. For a clock time, call get_time first and work out the minutes.", {"message": "string", "minutes": "number"}),
+    tool("show_reminders", "Show pending reminders."),
 ]

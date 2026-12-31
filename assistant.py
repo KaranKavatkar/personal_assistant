@@ -10,7 +10,8 @@ from skills.web_search import search
 from skills.calculator import safe_calculate
 from skills.weather import get_weather
 from skills.todo import TodoList
-from skills import notes
+from skills import notes, desktop
+from skills.reminders import Reminders
 
 EXIT_PHRASES = {"exit", "quit", "bye", "goodbye"}
 
@@ -20,6 +21,7 @@ class Assistant:
         self.mode = None
         self.todo = TodoList()
         self.brain = LLMBrain(self.run_tool)
+        self.reminders = Reminders(self.respond)
 
     def choose_mode(self):
         print("How would you like to talk to your assistant?")
@@ -69,6 +71,22 @@ class Assistant:
             return notes.add_note(args["text"])
         elif name == "show_notes":
             return notes.show_notes()
+        if name == "open_app":
+            return desktop.open_app(args["name"])
+        if name == "close_app":
+            return desktop.close_app(args["name"])
+        if name == "write_in_notepad":
+            return desktop.write_in_notepad(args["text"])
+        if name == "spotify_search":
+            return desktop.spotify_search(args["query"])
+        if name == "youtube_search":
+            return desktop.youtube_search(args["query"])
+        if name == "media_control":
+            return desktop.media_control(args["action"])
+        if name == "set_reminder":
+            return self.reminders.set_reminder(args["message"], args["minutes"])
+        if name == "show_reminders":
+            return self.reminders.show_reminders()
         return f"Unknown tool: {name}"
 
     def run(self):

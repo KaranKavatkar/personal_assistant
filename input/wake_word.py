@@ -1,4 +1,4 @@
-WAKE_WORDS = ("hey assistant", "hi assistant", "hello assistant")
+WAKE_WORDS = ("hey assistant", "hey", "hi assistant", "hello assistant",)
 
 
 def extract_command(text):
