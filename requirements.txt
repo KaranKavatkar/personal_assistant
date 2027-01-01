@@ -6,3 +6,4 @@ SpeechRecognition
 pyttsx3
 pyaudio
 pyautogui
+fastapi uvicorn
